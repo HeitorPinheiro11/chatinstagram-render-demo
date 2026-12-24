@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf8">
+  <title>Carinho — aprovações do Instagram</title>
+  <style>
+    :root{--ink:#302a29;--muted:#8b817e;--line:#eee6e2;--paper:#fff;--bg:#fcf8f6;--rose:#e77e83;--rose-dark:#c75b66;--rose-pale:#fff0ef;--green:#317858;--green-pale:#eaf6ef;--amber:#93651b;--amber-pale:#fff5df;--shadow:0 12px 36px #442b2410}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1440px;min-height:100vh;margin:auto;display:grid;grid-template-columns:244px minmax(0,1fr)}
+    aside{background:#fff;border-right:1px solid var(--line);padding:27px 18px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:2px 9px 36px}.brand-mark{width:37px;height:37px;border-radius:13px;background:linear-gradient(145deg,#f3a4a2,#dd6f7a);display:grid;place-items:center;color:white;font-size:20px;box-shadow:0 6px 15px #e77e8340}.brand-name{font-size:17px;font-weight:750;letter-spacing:-.4px}.brand-caption{color:var(--muted);font-size:11px}.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:#aaa09c;font-weight:700;padding:0 12px;margin:4px 0 10px}.nav-item{border:0;background:transparent;text-align:left;color:#726967;padding:11px 12px;border-radius:11px;margin:2px 0;display:flex;align-items:center;gap:12px;width:100%;font-weight:550}.nav-item:hover{background:#fcf4f2}.nav-item.active{background:var(--rose-pale);color:var(--rose-dark);font-weight:700}.nav-ico{width:18px;text-align:center;font-size:17px}.nav-count{margin-left:auto;background:white;border:1px solid #f5dedc;color:var(--rose-dark);font-size:11px;border-radius:99px;padding:2px 7px}.account{margin-top:auto;padding:15px 10px 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px}.avatar{height:36px;width:36px;display:grid;place-items:center;border-radius:50%;background:#ffe4dc;color:#a95054;font-weight:750}.account-name{font-size:13px;font-weight:650}.account-handle{font-size:11px;color:var(--muted)}.account-dot{margin-left:auto;color:var(--muted)}
+    main{padding:36px clamp(22px,5vw,68px) 60px;max-width:1280px;width:100%;margin:auto}.topline{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:29px}.eyebrow{font-size:12px;color:var(--rose-dark);font-weight:750;letter-spacing:.5px}.date{font-size:12px;color:var(--muted);background:white;border:1px solid var(--line);padding:8px 12px;border-radius:30px}.title-row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:9px}.title-row h1{font-size:31px;line-height:1.15;letter-spacing:-1.1px;margin:0;font-weight:750}.title-row p{margin:8px 0 0;color:var(--muted);font-size:14px}.review-time{background:var(--rose-pale);border:1px solid #f8dcda;color:#9e5556;border-radius:12px;padding:10px 13px;font-size:12px;white-space:nowrap}.review-time strong{font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 28px}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:17px 19px;box-shadow:0 3px 12px #442b2405}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{font-size:16px}.stat-num{font-size:26px;font-weight:760;letter-spacing:-.5px;margin-top:9px}.stat-foot{font-size:11px;color:var(--muted);margin-top:1px}.stat.pending .stat-num{color:var(--rose-dark)}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:15px}.section-head h2{font-size:17px;margin:0;letter-spacing:-.25px}.section-head p{color:var(--muted);font-size:12px;margin:3px 0 0}.bulk{border:0;background:var(--ink);color:white;border-radius:10px;padding:10px 14px;font-size:12px;font-weight:650}.bulk:hover{background:#4b3d3a}.filters{display:flex;align-items:center;gap:7px;margin-bottom:13px}.filter{border:1px solid transparent;color:var(--muted);background:transparent;border-radius:30px;padding:7px 11px;font-size:12px}.filter:hover{background:white}.filter.active{background:white;color:var(--ink);border-color:var(--line);font-weight:700}.filter span{margin-left:4px;color:#a9a09d}.queue{display:flex;flex-direction:column;gap:10px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:17px 18px;box-shadow:0 4px 15px #442b2405;transition:opacity .2s,border .2s}.card.done{opacity:.62}.card-head{display:flex;align-items:center;gap:10px}.person{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#f8e5dc;color:#9d6660;font-size:12px;font-weight:750}.person.p2{background:#e9e6f7;color:#70659a}.person.p3{background:#e3f0e6;color:#5d8069}.person.p4{background:#f5e8c9;color:#967546}.who{font-weight:700;font-size:13px}.when{color:var(--muted);font-size:11px;margin-top:1px}.channel{margin-left:auto;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:20px;padding:5px 9px;color:#756b68;font-size:10px}.channel.dm{color:#6f61a0;background:#f7f5ff;border-color:#ece8fa}.post{font-size:11px;color:var(--muted);margin:13px 0 7px 45px}.comment{font-size:14px;margin:0 0 13px 45px}.draft-wrap{margin-left:45px;background:#fff9f8;border:1px solid #f5e4e1;border-radius:11px;padding:10px 12px}.draft-label{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:#b17472;font-weight:750;margin-bottom:5px}.draft{width:100%;resize:vertical;min-height:38px;border:0;outline:0;background:transparent;color:#4e403e;font-size:13px;padding:0}.draft:focus{border-bottom:1px solid #e8b9b6}.actions{display:flex;justify-content:flex-end;gap:8px;margin:12px 0 0 45px}.action{border:1px solid var(--line);background:white;color:#736967;border-radius:9px;padding:7px 11px;font-size:11px;font-weight:650}.action:hover{background:#faf7f6}.action.approve{background:var(--green-pale);border-color:#d7edde;color:var(--green)}.action.approve:hover{background:#dcf0e3}.action.reject{color:#a15f61}.state{font-size:11px;color:var(--green);margin-left:auto;font-weight:700}.empty{display:none;text-align:center;padding:42px 20px;color:var(--muted);background:white;border:1px dashed var(--line);border-radius:14px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#332b29;color:#fff;padding:11px 16px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}.demo-note{margin-top:20px;text-align:center;font-size:11px;color:#a49a97}
+    .top-actions{display:flex;align-items:center;gap:9px}.connect{color:var(--rose-dark);text-decoration:none;background:white;border:1px solid #f1d9d6;border-radius:25px;padding:8px 12px;font-size:12px;font-weight:700}.connect:hover{background:var(--rose-pale)}
+    .review-banner{display:none;margin:18px 0;padding:14px 16px;border-radius:12px;background:var(--amber-pale);border:1px solid #f0dfb9;color:#765416}.review-banner.visible{display:block}.review-banner strong{display:block;font-size:14px}.review-banner span{display:block;margin-top:3px;font-size:12px}
+    @media(max-width:760px){.shell{display:block}aside{height:auto;padding:12px 15px;border-right:0;border-bottom:1px solid var(--line);display:flex;flex-direction:row;align-items:center;gap:12px}.brand{padding:0}.brand-caption,.nav-label,.account,.nav-item:not(.active){display:none}.nav-wrap{margin-left:auto}.nav-item.active{padding:8px 11px;width:auto}.nav-item.active .nav-ico{display:none}main{padding:25px 16px 45px}.top-actions{gap:5px}.connect{font-size:10px;padding:7px 9px}.date{font-size:10px;padding:7px 9px}.title-row{align-items:flex-start;flex-direction:column}.title-row h1{font-size:27px}.review-time{white-space:normal}.stats{gap:8px}.stat{padding:13px 12px}.stat-top{font-size:10px}.stat-num{font-size:22px}.stat-foot{font-size:10px}.section-head{align-items:flex-start}.bulk{padding:9px 10px;font-size:11px}.card{padding:14px 12px}.post,.comment,.draft-wrap,.actions{margin-left:0}.post{margin-top:11px}.actions{flex-wrap:wrap}.channel{font-size:9px;padding:4px 7px}}
+    @media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{display:none}.title-row h1{font-size:24px}.filters{gap:1px}.filter{padding:7px 8px}}
+    .filters{flex-wrap:wrap}
+    .category-filter{margin-left:auto;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);padding:7px 10px;font:inherit;font-size:12px}
+    .category-badge{display:inline-block;margin:0 0 7px 45px;border-radius:20px;padding:3px 9px;background:var(--green-pale);color:var(--green);font-size:11px;font-weight:650}
+    .category-badge.manual{background:var(--amber-pale);color:var(--amber)}
+    .manual-note{color:var(--amber);font-size:11px;margin-bottom:5px}
+    @media(max-width:760px){.category-badge{margin-left:0}.category-filter{margin-left:0}}
+    [hidden]{display:none!important}
+    .history-tools{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0 14px}
+    .history-tools input,.history-tools select,.history-tools button,.history-pages button{font:inherit;font-size:13px;background:white;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+    .history-tools input{flex:1;min-width:160px}
+    .history-tools button,.history-pages button{cursor:pointer}
+    .history-list{display:flex;flex-direction:column;gap:10px}
+    .history-card{background:white;border:1px solid var(--line);border-radius:15px;padding:16px 18px;overflow-wrap:anywhere}
+    .history-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:12px}
+    .history-status{border-radius:20px;padding:4px 9px;background:var(--green-pale);color:var(--green);font-weight:700}
+    .history-status.attention{background:var(--amber-pale);color:var(--amber)}
+    .history-status.rejected{background:var(--rose-pale);color:var(--rose-dark)}
+    .history-text{margin:12px 0 0;white-space:pre-wrap;font-size:14px}
+    .history-reply{margin-top:10px;padding:10px 12px;border-radius:10px;background:#fff9f8;border:1px solid #f5e4e1}
+    .history-reply .history-text{margin-top:4px}
+    .history-pages{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:15px;color:var(--muted);font-size:12px}
+    .history-pages button:disabled{opacity:.45;cursor:default}
+    @media(max-width:760px){.nav-wrap{display:flex;gap:4px}.nav-item[data-view]{display:flex;width:auto;padding:8px 9px}.nav-item[data-view] .nav-ico{display:none}.nav-item:disabled{display:none}aside{flex-wrap:wrap}}
+    .priority-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0;padding:13px 15px;border:1px solid #efd5b1;background:var(--amber-pale);color:var(--amber);border-radius:12px}
+    .priority-banner strong,.priority-banner span{display:block}.priority-banner span{font-size:12px;margin-top:2px}
+    .priority-banner button{border:1px solid #e5c994;background:white;color:var(--amber);border-radius:9px;padding:8px 10px;font-size:12px;font-weight:700}
+    .direct-deadline{display:inline-block;margin:0 0 8px 45px;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:700;background:#f4f2f1;color:#736967}
+    .direct-deadline.high,.direct-deadline.expired{background:var(--rose-pale);color:var(--rose-dark)}
+    .direct-deadline.medium,.direct-deadline.unknown{background:var(--amber-pale);color:var(--amber)}
+    .priority-filter{margin-left:0}
+    @media(max-width:760px){.direct-deadline{margin-left:0}.priority-banner{align-items:flex-start;flex-direction:column}}
+    .top-actions{flex-wrap:wrap;justify-content:flex-end}
+    .connection-badge{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid var(--line);border-radius:22px;background:white;color:var(--muted);font-size:12px;font-weight:700}
+    .connection-dot{height:9px;width:9px;border-radius:50%;background:#aaa09c;flex:none}
+    .connection-badge[data-status="linked"]{background:var(--green-pale);border-color:#d7edde;color:var(--green)}
+    .connection-badge[data-status="linked"] .connection-dot{background:var(--green)}
+    .connection-badge[data-status="disconnected"] .connection-dot,.connection-badge[data-status="incomplete"] .connection-dot{background:var(--rose-dark)}
+    .connection-badge[data-status="incomplete"]{background:var(--amber-pale);color:var(--amber)}
+    @media(max-width:760px){.topline{align-items:flex-start;flex-wrap:wrap;gap:8px}.top-actions{justify-content:flex-start}.connection-badge{font-size:10px;padding:7px 9px}}
+    .claude-setup{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0;padding:12px 15px;border:1px solid var(--line);border-radius:12px;background:white}
+    .claude-setup strong{font-size:14px}.claude-setup p{margin:3px 0 0;color:var(--muted);font-size:12px}
+    .claude-setup button,.setup-close{border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);padding:8px 11px;font-size:12px;font-weight:700}
+    .action.ai-suggest{color:var(--rose-dark);border-color:#f1d9d6}
+    .setup-dialog{width:min(460px,calc(100% - 32px));border:1px solid var(--line);border-radius:16px;padding:22px;color:var(--ink);background:white;box-shadow:var(--shadow)}
+    .setup-dialog::backdrop{background:#302a2970}.setup-dialog h2{margin:0 0 8px;font-size:20px}
+    .setup-dialog p,.setup-dialog li{font-size:14px}.setup-dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:11px;font-size:12px}
+    .setup-dialog form{text-align:right}
+    @media(max-width:760px){.claude-setup{align-items:flex-start;flex-direction:column}}
+    .settings-form{display:grid;gap:15px;margin-top:23px}
+    .settings-panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px 20px}
+    .settings-panel h2{margin:0 0 4px;font-size:18px;letter-spacing:-.3px}.settings-panel>p{margin:0 0 15px;color:var(--muted);font-size:13px}
+    .settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .settings-field{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:650}
+    .settings-field input,.settings-field select,.settings-field textarea,.template-row textarea{width:100%;font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 10px}
+    .settings-field textarea,.template-row textarea{resize:vertical;min-height:42px}
+    .settings-field.full{grid-column:1/-1}.settings-check{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:650;margin-bottom:12px}
+    .template-group{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.template-group h3{font-size:14px;margin:0 0 8px}
+    .template-row{display:flex;align-items:center;gap:8px;margin:6px 0}.template-row textarea{flex:1}
+    .settings-form button,.settings-retry{font:inherit;font-size:12px;font-weight:700;border:1px solid var(--line);background:white;color:var(--ink);border-radius:9px;padding:8px 11px;cursor:pointer}
+    .settings-form .save-settings{background:var(--green);border-color:var(--green);color:white}
+    .settings-form button:disabled{opacity:.5;cursor:default}.settings-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+    .settings-message{font-size:13px;color:var(--muted);margin:8px 0}.settings-message.error{color:var(--rose-dark)}
+    @media(max-width:600px){.settings-grid{grid-template-columns:1fr}.settings-panel{padding:15px}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <div class="brand"><div class="brand-mark">♡</div><div><div class="brand-name">carinho</div><div class="brand-caption">assistente do Instagram</div></div></div>
+      <div class="nav-wrap"><div class="nav-label">Workspace</div><button class="nav-item active" data-view="approvals" aria-current="page"><span class="nav-ico">◷</span> Aprovações <span class="nav-count" id="navCount">4</span></button><button class="nav-item" data-view="history"><span class="nav-ico">▤</span> Histórico</button><button class="nav-item" data-view="settings"><span class="nav-ico">⚙</span> Configurações</button></div>
+      <div class="account"><div class="avatar" id="accountAvatar">IG</div><div><div class="account-name" id="accountName">Instagram</div><div class="account-handle" id="accountHandle">Consultando vínculo</div></div></div>
+    </aside>
+    <main>
+      <div class="topline"><div class="eyebrow">SEU CANTINHO DE CARINHO</div><div class="top-actions">
+        <div class="connection-badge" id="connectionBadge" data-status="unknown" role="status" aria-live="polite"><span class="connection-dot" aria-hidden="true"></span><span id="connectionLabel">Consultando vínculo</span></div>
+        <a class="connect" id="connectButton" href="/auth/unified/start">Conectar Instagram</a><div class="date" id="today"></div>
+      </div></div>
+      <section id="approvalView">
+      <div class="title-row"><div><h1>Respostas para aprovar</h1><p>Revise os rascunhos antes de responder sua comunidade.</p></div><div class="review-time">Lembrete diário <strong id="reviewTimeHeader">· 15:00</strong></div></div>
+      <div class="stats">
+        <div class="stat pending"><div class="stat-top">Aguardando aprovação <span class="stat-icon">✧</span></div><div class="stat-num" id="pendingStat">4</div><div class="stat-foot">comentários e mensagens</div></div>
+        <div class="stat"><div class="stat-top">Aprovadas hoje <span class="stat-icon">♡</span></div><div class="stat-num" id="approvedStat">0</div><div class="stat-foot">respostas enviadas</div></div>
+        <div class="stat"><div class="stat-top">Revisão diária <span class="stat-icon">◷</span></div><div class="stat-num" id="reviewTimeStat">15:00</div><div class="stat-foot" id="reviewTimeFoot">lembrete no painel · São Paulo</div></div>
+      </div>
+      <div class="review-banner" id="reviewBanner" role="status" aria-live="polite"><strong id="reviewBannerTitle"></strong><span id="reviewBannerText"></span></div>
+      <div class="claude-setup" id="claudeSetupBanner">
+        <div><strong>Configuração do Claude</strong><p id="claudeSetupStatus">Consultando configuração do servidor.</p></div>
+        <button type="button" id="openClaudeSetup">Ver configuração</button>
+      </div>
+      <div class="priority-banner" id="directPriorityBanner" hidden>
+        <div><strong id="directPriorityTitle"></strong><span>Prazo estimado pela última mensagem recebida na conversa.</span></div>
+        <button id="showPriorityDirect">Ver Direct prioritário</button>
+      </div>
+      <div class="section-head"><div><h2>Fila de hoje <span id="queueTotal" style="color:#a69b98;font-weight:500">(4)</span></h2><p>Edite cada sugestão e aprove individualmente para enviar.</p></div></div>
+      <div class="filters"><button class="filter active" data-filter="all">Tudo <span id="allCount">4</span></button><button class="filter" data-filter="comment">Comentários <span id="commentCount">2</span></button><button class="filter" data-filter="dm">Direct <span id="dmCount">2</span></button><select class="category-filter" id="categoryFilter" aria-label="Filtrar por categoria"><option value="all">Todas as categorias</option><option value="elogio">Elogios</option><option value="agradecimento">Agradecimentos</option><option value="saudacao">Saudações</option><option value="pergunta">Perguntas</option><option value="critica">Críticas</option><option value="outro">Outros</option></select><select class="category-filter priority-filter" id="priorityFilter" aria-label="Filtrar prioridade do Direct"><option value="all">Prioridade do Direct</option><option value="urgent">Alta ou janela encerrada</option><option value="high">Alta</option><option value="medium">Média</option><option value="normal">Normal</option><option value="expired">Janela encerrada</option><option value="unknown">Sem horário</option></select></div>
+      <div class="queue" id="queue"></div>
+      <div class="empty" id="empty">Nenhum item nesta seleção 💛</div>
+      <div class="demo-note" id="aiStatusNote">Sugestões locais estão ativas. Itens reais só são enviados ao Instagram depois da aprovação individual. Itens fictícios nunca são enviados.</div>
+      <dialog class="setup-dialog" id="claudeSetupDialog" aria-labelledby="claudeSetupTitle">
+        <h2 id="claudeSetupTitle">Configurar Claude</h2>
+        <p>Abra o arquivo <strong>.env</strong> da pasta ChatInstagram e altere ou acrescente estas linhas.</p>
+        <pre>AI_PROVIDER=anthropic
+ANTHROPIC_API_KEY=SUA_CHAVE_AQUI
+ANTHROPIC_MODEL=claude-haiku-5-5</pre>
+        <ol>
+          <li>Substitua o valor da chave pela sua chave da Anthropic.</li>
+          <li>Mantenha as configurações do Instagram no arquivo.</li>
+          <li>Reinicie o servidor com <strong>Ctrl+C</strong> e depois <strong>py server.py</strong>.</li>
+          <li>Atualize o painel com <strong>Ctrl+F5</strong>.</li>
+        </ol>
+        <form method="dialog"><button class="setup-close">Fechar</button></form>
+      </dialog>
+      </section>
+      <section id="historyView" hidden>
+        <div class="title-row"><div><h1>Histórico de respostas</h1><p>Consulte revisões e tentativas de envio, da mais recente para a mais antiga.</p></div></div>
+        <div class="history-tools">
+          <input id="historyQuery" type="search" maxlength="200" placeholder="Buscar pessoa, mensagem ou resposta" aria-label="Buscar no histórico">
+          <select id="historyStatus" aria-label="Filtrar por resultado">
+            <option value="all">Todos os resultados</option>
+            <option value="sent">Enviadas</option>
+            <option value="rejected">Rejeitadas</option>
+            <option value="approved_local">Aprovadas na demonstração</option>
+            <option value="send_failed">Falhas no envio</option>
+            <option value="send_unknown">Envios sem confirmação</option>
+            <option value="sending">Em processamento</option>
+          </select>
+          <select id="historyKind" aria-label="Filtrar por tipo">
+            <option value="all">Comentários e Direct</option>
+            <option value="comment">Comentários</option>
+            <option value="dm">Direct</option>
+          </select>
+          <button id="historyRefresh">Atualizar</button>
+        </div>
+        <div id="historyList" class="history-list" aria-live="polite"></div>
+        <div id="historyEmpty" class="empty">Nenhum registro nesta seleção.</div>
+        <div class="history-pages">
+          <button id="historyPrev" disabled>Anterior</button>
+          <span id="historyPage"></span>
+          <button id="historyNext" disabled>Próxima</button>
+        </div>
+      </section>
+      <section id="settingsView" hidden>
+        <div class="title-row"><div><h1>Configurações</h1><p>Personalize as sugestões, a revisão diária e a fila do Direct.</p></div></div>
+        <p class="settings-message" id="settingsMessage" role="status" aria-live="polite"></p>
+        <button type="button" class="settings-retry" id="settingsRetry" hidden>Tentar carregar novamente</button>
+        <form class="settings-form" id="settingsForm" hidden>
+          <section class="settings-panel">
+            <h2>Personalidade da influenciadora</h2>
+            <p>Essas preferências orientam os rascunhos gerados pelo Claude.</p>
+            <div class="settings-grid">
+              <label class="settings-field full">Nome ou apelido
+                <input id="settingsName" maxlength="80" placeholder="Opcional">
+              </label>
+              <label class="settings-field">Tom de voz
+                <select id="settingsTone"><option value="carinhoso">Carinhoso</option><option value="descontraido">Descontraído</option><option value="objetivo">Objetivo</option></select>
+              </label>
+              <label class="settings-field">Uso de emojis
+                <select id="settingsEmoji"><option value="nenhum">Nenhum</option><option value="pouco">Pouco</option><option value="moderado">Moderado</option><option value="frequente">Frequente</option></select>
+              </label>
+              <label class="settings-field">Tamanho da resposta
+                <select id="settingsLength"><option value="curta">Curta</option><option value="media">Média</option></select>
+              </label>
+              <label class="settings-field full">Exemplos de voz
+                <textarea id="settingsExamples" rows="5" placeholder="Uma frase por linha"></textarea>
+              </label>
+            </div>
+          </section>
+          <section class="settings-panel">
+            <h2>Banco de respostas</h2>
+            <p>Edite as frases usadas nas sugestões locais. Mantenha pelo menos uma por categoria.</p>
+            <div id="settingsTemplates"></div>
+          </section>
+          <section class="settings-panel">
+            <h2>Revisão diária</h2>
+            <p>O lembrete aparece no painel aberto, no horário de São Paulo.</p>
+            <label class="settings-check"><input type="checkbox" id="settingsReviewEnabled"> Ativar lembrete no painel</label>
+            <label class="settings-field">Horário da revisão
+              <input type="time" id="settingsReviewTime" required>
+            </label>
+          </section>
+          <section class="settings-panel">
+            <h2>Prioridade do Direct</h2>
+            <p>Defina quantas horas antes do fim da janela padrão cada prioridade começa.</p>
+            <div class="settings-grid">
+              <label class="settings-field">Alta até (horas restantes)
+                <input type="number" id="settingsHigh" min="1" max="23" step="1" required>
+              </label>
+              <label class="settings-field">Média até (horas restantes)
+                <input type="number" id="settingsMedium" min="2" max="24" step="1" required>
+              </label>
+            </div>
+          </section>
+          <div class="settings-actions">
+            <button type="submit" class="save-settings" id="saveSettings">Salvar alterações</button>
+            <button type="button" id="discardSettings">Descartar alterações</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    let items=[],activeFilter='all',timer,lastReminderDate='',aiReady=false,reviewSettings={enabled:true,time:'15:00'};const aiRequests=new Set(),toast=document.querySelector('#toast'),queue=document.querySelector('#queue');
+    function showToast(text){toast.textContent=text;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('show'),2800)}
+    function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+    const categoryLabels={elogio:'Elogio',agradecimento:'Agradecimento',saudacao:'Saudação',pergunta:'Pergunta',critica:'Crítica',outro:'Outro'};
+    function makeCard(x){
+      const pending=x.status==='pending',kind=x.kind==='dm'?'dm':'comment',isInstagram=x.source==='instagram';
+      const personClass=x.initials==='BF'?' p2':x.initials==='MC'?' p3':x.initials==='JS'?' p4':'';
+      const category=categoryLabels[x.category]||'Outro';
+      return `<article class="card ${pending?'':'done'}" data-id="${esc(x.id)}" data-kind="${kind}" data-status="${esc(x.status)}">
+        <div class="card-head"><div class="person${personClass}">${esc(x.initials)}</div><div><div class="who">${esc(x.username)}</div><div class="when">${esc(x.age)}${x.urgent&&pending&&kind!=='dm'?'<span style="color:var(--amber)"> · responder em breve</span>':''}</div></div><div class="channel ${kind==='dm'?'dm':''}">${isInstagram?'Instagram · ':'Demonstração · '}${kind==='dm'?'✉ Direct':'♡ Comentário'}</div></div>
+        ${x.post?`<div class="post">Em “${esc(x.post)}”</div>`:''}
+        <div class="category-badge ${x.manual_only?'manual':''}">${esc(category)}${x.manual_only?' · revisão manual':''}</div>
+        ${pending&&kind==='dm'?directPriorityMarkup(x.direct_priority):''}
+        <p class="comment">${esc(x.text)}</p>
+        ${pending?`<div class="draft-wrap"><div class="draft-label">Resposta · editável</div>${x.manual_only?'<div class="manual-note">Confira o contexto e escreva uma resposta antes de aprovar.</div>':''}<textarea class="draft" rows="1" aria-label="Editar resposta" placeholder="Escreva uma resposta">${esc(x.draft)}</textarea></div>
+        <div class="actions">${x.manual_only?'':'<button class="action suggest">Usar banco local</button>'}${'<button class="action ai-suggest"'+(aiRequests.has(x.id)?' disabled':'')+'>Gerar com Claude</button>'}<button class="action reject">Rejeitar</button><button class="action approve">${isInstagram?'✓ Aprovar e enviar':'✓ Aprovar (demo)'}</button></div>`:'<div class="actions"><span class="state" style="color:var(--amber)">⚠ Envio sem confirmação. Confira o Instagram antes de tentar novamente.</span></div>'}
+      </article>`
+    }
+    function updateReviewReminder(pendingCount){
+      const enabled=reviewSettings.enabled,time=reviewSettings.time||'15:00';
+      document.querySelector('#reviewTimeHeader').textContent=enabled?'· '+time:'· Desativado';
+      document.querySelector('#reviewTimeStat').textContent=enabled?time:'—';
+      document.querySelector('#reviewTimeFoot').textContent=enabled?'lembrete no painel · São Paulo':'lembrete desativado';
+      const banner=document.querySelector('#reviewBanner');
+      if(!enabled||!pendingCount){banner.classList.remove('visible');if(!enabled)lastReminderDate='';return}
+      const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+      const p=Object.fromEntries(parts.filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));
+      const day=`${p.year}-${p.month}-${p.day}-${time}`,due=`${p.hour}:${p.minute}`>=time;
+      if(due){
+        document.querySelector('#reviewBannerTitle').textContent='Hora da revisão diária';
+        document.querySelector('#reviewBannerText').textContent=`${pendingCount} ${pendingCount===1?'item aguarda':'itens aguardam'} aprovação. Revise os cartões abaixo.`;
+        banner.classList.add('visible');
+        if(lastReminderDate!==day){showToast(`Revisão das ${time.replace(':','h')}: ${pendingCount} itens aguardando aprovação.`);lastReminderDate=day}
+      }else{banner.classList.remove('visible');lastReminderDate=''}
+    }
+    function render(){const pending=items.filter(x=>x.status==='pending'),visibleItems=items.filter(x=>x.status==='pending'||x.status==='send_unknown');document.querySelector('#pendingStat').textContent=pending.length;document.querySelector('#navCount').textContent=pending.length;document.querySelector('#approvedStat').textContent=items.filter(x=>x.status==='sent'||x.status==='approved_local').length;document.querySelector('#queueTotal').textContent=`(${pending.length})`;document.querySelector('#allCount').textContent=pending.length;document.querySelector('#commentCount').textContent=pending.filter(x=>x.kind==='comment').length;document.querySelector('#dmCount').textContent=pending.filter(x=>x.kind==='dm').length;updateDirectPriority(pending);const visible=visibleItems.filter(x=>(activeFilter==='all'||activeFilter===x.kind)&&(activeCategory==='all'||activeCategory===x.category)&&matchesDirectPriority(x));queue.innerHTML=visible.map(makeCard).join('');document.querySelector('#empty').style.display=visible.length?'none':'block';updateReviewReminder(pending.length);queue.querySelectorAll('.card').forEach(card=>{const id=card.dataset.id;card.querySelector('.suggest')?.addEventListener('click',()=>useSuggestion(id,card));card.querySelector('.ai-suggest')?.addEventListener('click',()=>useSuggestion(id,card,true));card.querySelector('.draft')?.addEventListener('input',e=>{const item=items.find(x=>x.id===id);if(item)item.draft=e.target.value});card.querySelector('.approve')?.addEventListener('click',()=>review(id,'approve'));card.querySelector('.reject')?.addEventListener('click',()=>review(id,'reject'))})}
+    let activeCategory='all',activePriority='all';
+    function matchesDirectPriority(item){
+      if(activePriority==='all')return true;
+      if(item.kind!=='dm')return false;
+      const level=item.direct_priority?.level||'unknown';
+      return activePriority==='urgent'?['high','expired'].includes(level):level===activePriority;
+    }
+    function directPriorityMarkup(priority){
+      if(!priority)return '';
+      const level=priority.level;
+      let label;
+      if(level==='unknown')label='Horário da mensagem indisponível';
+      else if(level==='expired')label=priority.estimated?'Janela padrão possivelmente encerrada':'Janela padrão encerrada';
+      else{
+        const minutes=Math.max(0,Math.ceil(priority.remaining_seconds/60));
+        const hours=Math.floor(minutes/60),rest=minutes%60;
+        const duration=hours?`${hours}h${rest?' '+rest+'min':''}`:`${rest}min`;
+        const name={high:'Alta prioridade',medium:'Prioridade média',normal:'Prioridade normal'}[level]||'Prioridade';
+        label=`${name} · faltam ${duration}`;
+      }
+      if(priority.estimated&&level!=='unknown')label+=' · horário estimado';
+      const deadline=priority.deadline_at?new Intl.DateTimeFormat('pt-BR',{
+        dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'
+      }).format(new Date(priority.deadline_at)):'';
+      return `<div class="direct-deadline ${esc(level)}" title="${esc(deadline?'Fim da janela padrão em '+deadline+' · São Paulo':'Horário original não disponível')}">${esc(label)}</div>`;
+    }
+    function updateDirectPriority(pending){
+      const count=pending.filter(x=>x.kind==='dm'&&['high','expired'].includes(x.direct_priority?.level)).length;
+      const banner=document.querySelector('#directPriorityBanner');
+      banner.hidden=!count;
+      document.querySelector('#directPriorityTitle').textContent=`${count} ${count===1?'mensagem com prazo próximo ou encerrado':'mensagens com prazo próximo ou encerrado'}`;
+    }
+    document.querySelector('#categoryFilter').addEventListener('change',e=>{activeCategory=e.target.value;render()});
+    function openClaudeSetup(){
+      const dialog=document.querySelector('#claudeSetupDialog');
+      if(!dialog.open)dialog.showModal();
+    }
+    document.querySelector('#openClaudeSetup').addEventListener('click',openClaudeSetup);
+    function updateClaudeSetup(data){
+      const banner=document.querySelector('#claudeSetupBanner'),status=document.querySelector('#claudeSetupStatus');
+      aiReady=!!(data&&data.draft_provider==='anthropic'&&data.ai_ready===true);
+      banner.hidden=aiReady;
+      if(!data||!data.draft_provider){
+        status.textContent='Não foi possível consultar a configuração. Confira se o servidor está atualizado e ligado.';
+      }else if(data.draft_provider!=='anthropic'){
+        status.textContent='O servidor está usando o banco local. Configure Claude no arquivo .env para ativar a geração.';
+      }else if(!aiReady){
+        status.textContent='Claude está selecionado, mas a chave não foi carregada pelo servidor.';
+      }
+    }
+    async function useSuggestion(id,card,withAI=false){
+      const item=items.find(x=>x.id===id);
+      if(!item||aiRequests.has(id))return;
+      if(withAI&&!aiReady){openClaudeSetup();return}
+      const initialDraft=item.draft;
+      if(withAI){
+        if(!window.confirm('Enviar o texto desta mensagem e as preferências de voz à Anthropic para gerar um rascunho? A solicitação pode gerar cobrança e substituir a resposta atual.'))return;
+        aiRequests.add(id);
+        const button=card.querySelector('.ai-suggest');
+        if(button)button.disabled=true;
+      }else if(item.draft?.trim()&&!window.confirm('Substituir a resposta atual por uma sugestão do banco local?'))return;
+      try{
+        const payload=withAI?{action:'suggest_ai'}:{action:'suggest',draft:item.draft};
+        const res=await fetch(`/api/items/${encodeURIComponent(id)}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+        const body=await res.json();
+        if(!res.ok)throw new Error(body.error||'Falha ao gerar sugestão');
+        const updated=items.find(x=>x.id===id&&x.status==='pending');
+        if(!updated)return;
+        if(updated.draft!==initialDraft){showToast('A resposta foi editada durante a geração. O rascunho atual foi mantido.');return}
+        updated.draft=body.suggestion;
+        const current=Array.from(queue.querySelectorAll('.card')).find(el=>el.dataset.id===id)||card;
+        const field=current.querySelector('.draft');
+        if(field)field.value=updated.draft;
+        showToast(withAI?'Rascunho do Claude carregado. Revise antes de aprovar.':'Sugestão local carregada. Revise antes de aprovar.');
+      }catch(e){showToast(`Não consegui gerar: ${e.message}`)}
+      finally{
+        if(withAI){
+          aiRequests.delete(id);
+          const current=Array.from(queue.querySelectorAll('.card')).find(el=>el.dataset.id===id);
+          const button=current?.querySelector('.ai-suggest');
+          if(button)button.disabled=false;
+        }
+      }
+    }
+    async function review(id,action){const item=items.find(x=>x.id===id);try{const res=await fetch(`/api/items/${encodeURIComponent(id)}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,draft:item.draft})});const body=await res.json();if(!res.ok){const latest=await fetch('/api/items');if(latest.ok)items=(await latest.json()).items;render();if(activeView==='history')loadHistory();throw new Error(body.error||'Falha ao salvar')}Object.assign(item,body.item);render();if(activeView==='history')loadHistory();showToast(body.item.status==='sent'?'Resposta enviada ao Instagram.':body.item.status==='approved_local'?'Aprovação da demonstração salva localmente.':'Rascunho rejeitado.')}catch(e){showToast(`Não consegui concluir: ${e.message}`)}}
+    function selectChannel(channel){
+      activeFilter=channel;
+      document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===channel));
+      if(channel!=='dm'){
+        activePriority='all';
+        document.querySelector('#priorityFilter').value='all';
+      }
+    }
+    document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{selectChannel(b.dataset.filter);render()}));
+    document.querySelector('#priorityFilter').addEventListener('change',e=>{
+      activePriority=e.target.value;
+      if(activePriority!=='all')selectChannel('dm');
+      render();
+    });
+    document.querySelector('#showPriorityDirect').addEventListener('click',()=>{
+      selectChannel('dm');activePriority='urgent';activeCategory='all';
+      document.querySelector('#priorityFilter').value='urgent';
+      document.querySelector('#categoryFilter').value='all';render();
+    });
+    let activeView='approvals',historyOffset=0,historyRequest=0,historyTimer;
+    const historyPageSize=50;
+    const historyLabels={
+      sent:'Enviada ao Instagram',rejected:'Rejeitada',approved_local:'Aprovada na demonstração',
+      send_failed:'Falha no envio',send_unknown:'Envio sem confirmação',sending:'Em processamento'
+    };
+    function formatHistoryDate(value){
+      const date=new Date(value);
+      return Number.isNaN(date.getTime())?'Data indisponível':new Intl.DateTimeFormat('pt-BR',{
+        dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'
+      }).format(date);
+    }
+    function historyCard(x){
+      const statusClass=x.outcome==='rejected'?'rejected':['send_failed','send_unknown','sending'].includes(x.outcome)?'attention':'';
+      const status=historyLabels[x.outcome]||'Resultado desconhecido';
+      return `<article class="history-card">
+        <div class="history-meta"><span class="history-status ${statusClass}">${esc(status)}</span>
+        <span>${esc(formatHistoryDate(x.created_at))} · São Paulo</span>
+        <span>${x.source==='instagram'?'Instagram':'Demonstração'} · ${x.kind==='dm'?'Direct':'Comentário'}</span>
+        ${x.imported?'<span>Registro anterior</span>':''}</div>
+        <p class="history-text"><strong>${esc(x.username)}</strong></p>
+        <p class="history-text">${esc(x.message_text)}</p>
+        <div class="history-reply"><div class="draft-label">Resposta registrada</div>
+        <p class="history-text">${esc(x.reply_text||'Sem resposta registrada.')}</p></div>
+      </article>`;
+    }
+    async function loadHistory(){
+      const request=++historyRequest,list=document.querySelector('#historyList');
+      const empty=document.querySelector('#historyEmpty'),page=document.querySelector('#historyPage');
+      const prev=document.querySelector('#historyPrev'),next=document.querySelector('#historyNext');
+      const params=new URLSearchParams({
+        q:document.querySelector('#historyQuery').value.trim(),
+        status:document.querySelector('#historyStatus').value,
+        kind:document.querySelector('#historyKind').value,
+        limit:String(historyPageSize),offset:String(historyOffset)
+      });
+      prev.disabled=true;next.disabled=true;empty.style.display='none';
+      try{
+        const res=await fetch('/api/history?'+params);
+        const data=await res.json();
+        if(!res.ok)throw new Error(data.error||'Falha ao carregar');
+        if(request!==historyRequest)return;
+        list.innerHTML=data.items.map(historyCard).join('');
+        empty.style.display=data.items.length?'none':'block';
+        page.textContent=data.total?`${data.offset+1}–${data.offset+data.items.length} de ${data.total}`:'0 registros';
+        prev.disabled=data.offset===0;
+        next.disabled=data.offset+data.items.length>=data.total;
+      }catch(e){
+        if(request!==historyRequest)return;
+        list.textContent='Não consegui carregar o histórico. Use Atualizar para tentar novamente.';
+        page.textContent='';
+      }
+    }
+    let settingsDirty=false,settingsSaving=false,settingsRequest=0;
+    const settingEl=id=>document.getElementById(id);
+    const templateLabels={elogio:'Elogios',agradecimento:'Agradecimentos',saudacao:'Saudações'};
+    function settingsNotice(message,error=false){
+      const el=settingEl('settingsMessage');el.textContent=message;el.classList.toggle('error',error);
+    }
+    function markSettingsDirty(){
+      settingsDirty=true;settingsNotice('Há alterações não salvas.');
+    }
+    function updateTemplateControls(group){
+      const rows=group.querySelectorAll('.template-row');
+      rows.forEach((row,index)=>{
+        row.querySelector('textarea').setAttribute('aria-label',templateLabels[group.dataset.category]+' · resposta '+(index+1));
+        row.querySelector('button').disabled=rows.length<=1;
+      });
+      group.querySelector('.add-template').disabled=rows.length>=30;
+    }
+    function addTemplateRow(group,value=''){
+      const row=document.createElement('div');row.className='template-row';
+      const field=document.createElement('textarea');field.rows=2;field.maxLength=2000;field.required=true;field.value=value;
+      const remove=document.createElement('button');remove.type='button';remove.textContent='Remover';
+      remove.addEventListener('click',()=>{row.remove();updateTemplateControls(group);markSettingsDirty()});
+      row.append(field,remove);group.querySelector('.template-list').append(row);updateTemplateControls(group);
+    }
+    function renderSettings(settings){
+      const p=settings.personality;
+      settingEl('settingsName').value=p.name;
+      settingEl('settingsTone').value=p.tone;
+      settingEl('settingsEmoji').value=p.emoji;
+      settingEl('settingsLength').value=p.length;
+      settingEl('settingsExamples').value=p.examples.join('\n');
+      settingEl('settingsReviewEnabled').checked=settings.review.enabled;
+      settingEl('settingsReviewTime').value=settings.review.time;
+      settingEl('settingsHigh').value=settings.direct.high_hours;
+      settingEl('settingsMedium').value=settings.direct.medium_hours;
+      const container=settingEl('settingsTemplates');container.replaceChildren();
+      Object.entries(templateLabels).forEach(([category,label])=>{
+        const group=document.createElement('div');group.className='template-group';group.dataset.category=category;
+        const title=document.createElement('h3');title.textContent=label;
+        const list=document.createElement('div');list.className='template-list';
+        const add=document.createElement('button');add.type='button';add.className='add-template';add.textContent='Adicionar frase';
+        add.addEventListener('click',()=>{addTemplateRow(group);markSettingsDirty();group.querySelector('.template-row:last-child textarea')?.focus()});
+        group.append(title,list,add);container.append(group);
+        settings.templates[category].forEach(value=>addTemplateRow(group,value));
+      });
+      settingsDirty=false;
+    }
+    async function loadSettings(){
+      const request=++settingsRequest,form=settingEl('settingsForm'),retry=settingEl('settingsRetry');
+      form.hidden=true;retry.hidden=true;settingsNotice('Carregando configurações…');
+      try{
+        const res=await fetch('/api/settings'),body=await res.json();
+        if(!res.ok)throw new Error(body.error||'Falha ao carregar');
+        if(request!==settingsRequest)return;
+        renderSettings(body.settings);form.hidden=false;settingsNotice('');
+      }catch(e){
+        if(request!==settingsRequest)return;
+        settingsNotice('Não consegui carregar as configurações. '+e.message,true);retry.hidden=false;
+      }
+    }
+    function collectSettings(){
+      const templates={};
+      settingEl('settingsTemplates').querySelectorAll('.template-group').forEach(group=>{
+        templates[group.dataset.category]=Array.from(group.querySelectorAll('textarea'),el=>el.value.trim());
+      });
+      return {
+        personality:{
+          name:settingEl('settingsName').value.trim(),tone:settingEl('settingsTone').value,
+          emoji:settingEl('settingsEmoji').value,length:settingEl('settingsLength').value,
+          examples:settingEl('settingsExamples').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)
+        },
+        templates,
+        review:{enabled:settingEl('settingsReviewEnabled').checked,time:settingEl('settingsReviewTime').value},
+        direct:{high_hours:Number(settingEl('settingsHigh').value),medium_hours:Number(settingEl('settingsMedium').value)}
+      };
+    }
+    settingEl('settingsForm').addEventListener('input',markSettingsDirty);
+    settingEl('settingsForm').addEventListener('change',markSettingsDirty);
+    settingEl('settingsRetry').addEventListener('click',loadSettings);
+    settingEl('discardSettings').addEventListener('click',()=>{
+      if(!settingsDirty||window.confirm('Descartar as alterações não salvas?'))loadSettings();
+    });
+    settingEl('settingsForm').addEventListener('submit',async e=>{
+      e.preventDefault();if(settingsSaving)return;
+      const data=collectSettings();
+      if(data.direct.high_hours>=data.direct.medium_hours){
+        settingsNotice('A prioridade alta precisa ser menor que a média.',true);return;
+      }
+      settingsSaving=true;settingEl('settingsForm').inert=true;settingEl('saveSettings').disabled=true;settingsNotice('Salvando…');
+      try{
+        const res=await fetch('/api/settings',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+        const body=await res.json();
+        if(!res.ok)throw new Error(body.error||'Falha ao salvar');
+        renderSettings(body.settings);reviewSettings=body.settings.review;
+        settingsNotice('Alterações salvas. Novas sugestões usarão estas preferências.');
+        await refreshQueue();
+      }catch(err){settingsNotice('Não consegui salvar. '+err.message,true)}
+      finally{settingsSaving=false;settingEl('settingsForm').inert=false;settingEl('saveSettings').disabled=false}
+    });
+    window.addEventListener('beforeunload',e=>{
+      if(settingsDirty){e.preventDefault();e.returnValue=''}
+    });
+    function setView(view){
+      if(view===activeView)return;
+      if(settingsSaving){showToast('Aguarde o salvamento.');return}
+      if(activeView==='settings'&&settingsDirty&&!window.confirm('Descartar as alterações não salvas?'))return;
+      if(activeView==='settings'){settingsDirty=false;settingsRequest++}
+      activeView=view;
+      document.querySelector('#approvalView').hidden=view!=='approvals';
+      document.querySelector('#historyView').hidden=view!=='history';
+      document.querySelector('#settingsView').hidden=view!=='settings';
+      document.querySelectorAll('[data-view]').forEach(b=>{
+        const active=b.dataset.view===view;
+        b.classList.toggle('active',active);
+        if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+      });
+      if(view==='history')loadHistory();
+      if(view==='settings')loadSettings();
+    }
+    document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+    document.querySelector('#historyQuery').addEventListener('input',()=>{
+      historyOffset=0;historyRequest++;clearTimeout(historyTimer);historyTimer=setTimeout(loadHistory,250);
+    });
+    ['#historyStatus','#historyKind'].forEach(selector=>document.querySelector(selector).addEventListener('change',()=>{
+      historyOffset=0;clearTimeout(historyTimer);loadHistory();
+    }));
+    document.querySelector('#historyRefresh').addEventListener('click',()=>loadHistory());
+    document.querySelector('#historyPrev').addEventListener('click',()=>{historyOffset=Math.max(0,historyOffset-historyPageSize);loadHistory()});
+    document.querySelector('#historyNext').addEventListener('click',()=>{historyOffset+=historyPageSize;loadHistory()});
+    function updateConnectionStatus(connection){
+      const badge=document.querySelector('#connectionBadge'),label=document.querySelector('#connectionLabel');
+      const button=document.querySelector('#connectButton'),name=document.querySelector('#accountName');
+      const handle=document.querySelector('#accountHandle'),avatar=document.querySelector('#accountAvatar');
+      const status=connection?.status||'unknown';
+      const username=String(connection?.username||'').replace(/^@+/,'');
+      badge.dataset.status=status;
+      badge.title='O indicador mostra o vínculo salvo no projeto.';
+      if(status==='linked'){
+        label.textContent=username?'Instagram vinculado · @'+username:'Instagram vinculado';
+        name.textContent=username?'@'+username:'Conta Instagram';
+        handle.textContent='Vínculo salvo';
+        avatar.textContent=username?username[0].toUpperCase():'IG';
+        button.textContent='Reconectar';
+        const date=new Date(connection.connected_at);
+        if(!Number.isNaN(date.getTime()))badge.title='Vínculo salvo em '+new Intl.DateTimeFormat('pt-BR',{
+          dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'
+        }).format(date)+' · São Paulo. A validade da sessão não é consultada aqui.';
+      }else{
+        label.textContent=status==='disconnected'?'Instagram sem vínculo':status==='incomplete'?'Vínculo incompleto':'Status indisponível';
+        name.textContent='Instagram';
+        handle.textContent=status==='disconnected'?'Sem vínculo salvo':status==='incomplete'?'Conexão incompleta':'Não foi possível consultar';
+        avatar.textContent='IG';
+        button.textContent='Conectar Instagram';
+      }
+    }
+    async function refreshQueue(){
+      try{
+        const res=await fetch('/api/items');if(!res.ok){updateConnectionStatus(null);updateClaudeSetup(null);return}
+        const data=await res.json(),drafts=new Map(items.filter(x=>x.status==='pending').map(x=>[x.id,x.draft]));
+        updateConnectionStatus(data.connection);
+        updateClaudeSetup(data);
+        if(data.review_settings)reviewSettings=data.review_settings;
+        document.querySelector('#aiStatusNote').textContent=data.draft_provider==='anthropic'
+          ?(aiReady?'Claude disponível. Cada geração envia o texto selecionado à Anthropic após confirmação. O envio ao Instagram continua dependendo de aprovação.':'Claude selecionado. Preencha ANTHROPIC_API_KEY no .env e reinicie o servidor.')
+          :'Sugestões locais estão ativas. Itens reais só são enviados ao Instagram depois da aprovação individual.';
+        items=data.items.map(x=>drafts.has(x.id)?{...x,draft:drafts.get(x.id)}:x);render();
+      }catch{updateConnectionStatus(null);updateClaudeSetup(null)}
+    }
+    async function init(){document.querySelector('#today').textContent=new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long',timeZone:'America/Sao_Paulo'}).format(new Date());await refreshQueue();if(!items.length)showToast('Inicie o servidor local com: python server.py');setInterval(refreshQueue,30000)}
+    init();
+  </script>
+</body>
+</html>
